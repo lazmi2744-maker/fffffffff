@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scavenger Hunt 💗</title>
+<style>
+  body {
+    font-family: "Comic Sans MS", "Poppins", sans-serif;
+    background: linear-gradient(135deg, #e9d5ff, #f5e1ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .game {
+    background: #fff;
+    width: 90%;
+    max-width: 420px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+  h1 {
+    color: #a855f7;
+  }
+  .progress {
+    background: #f3e8ff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+  .bar {
+    height: 14px;
+    width: 0%;
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    transition: width 0.4s ease;
+  }
+  .riddle {
+    font-size: 1.05em;
+    margin: 20px 0;
+  }
+  input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: 2px solid #d8b4fe;
+    outline: none;
+    text-align: center;
+  }
+  button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #c084fc;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #a855f7;
+  }
+  .hint {
+    font-size: 0.85em;
+    color: #9333ea;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h1>🐱🐶 Cute Scavenger Hunt 💗</h1>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="riddle" id="riddle"></div>
+  <input type="text" id="answer" placeholder="type your answer 💭">
+  <br>
+  <button onclick="check()">Submit 💗</button>
+  <div class="hint" id="hint"></div>
+</div>
+
+<script>
+const riddles = [
+  {q:"I have four legs, say woof, and love you endlessly 🐶", a:"dog"},
+  {q:"I knock things off tables and still get loved 🐱", a:"cat"},
+  {q:"This shape means love and looks like this 💗", a:"heart"},
+  {q:"I shine at night and watch over you 🌙", a:"moon"},
+  {q:"I bloom, smell nice, and make people smile 🌸", a:"flower"},
+  {q:"I appear after rain and have many colors 🌈", a:"rainbow"},
+  {q:"You unlock secrets with this 🔐", a:"key"},
+  {q:"People smile when they see this emoji 😊", a:"smile"},
+  {q:"Opposite of night ☀️", a:"day"},
+  {q:"You hear me when someone laughs 😂", a:"laugh"},
+  {q:"I keep memories safe 🧠", a:"memory"},
+  {q:"The strongest feeling in the world 💗", a:"love"}
+];
+
+let i = 0;
+
+function load() {
+  document.getElementById("riddle").innerText = riddles[i].q;
+  document.getElementById("hint").innerText = "";
+  document.getElementById("answer").value = "";
+  document.getElementById("bar").style.width = (i / riddles.length * 100) + "%";
+}
+
+function check() {
+  let ans = document.getElementById("answer").value.toLowerCase().trim();
+  if(ans === riddles[i].a) {
+    i++;
+    if(i < riddles.length) {
+      load();
+    } else {
+      document.querySelector(".game").innerHTML = `
+        <h1>🎉 You did it! 💗</h1>
+        <p>Every clue led you here…</p>
+        <p style="font-size:1.1em;">
+          <!-- EDIT THIS MESSAGE -->
+          You are genuinely special, and this little game exists because of you 🐶🐱💗
+        </p>
+      `;
+    }
+  } else {
+    document.getElementById("hint").innerText = "not quite… try again 🐾";
+  }
+}
+
+load();
+</script>
+
+</body>
+</html>
